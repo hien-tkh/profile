@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Portfolio - IT Helpdesk / Support</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Card hover mềm */
+    .card {
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease, background-color 200ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(34, 211, 238, 0.12);
+      border-color: rgba(34, 211, 238, 0.8);
+      /* gần màu cyan-400 */
+      background-color: rgba(15, 23, 42, 0.95);
+      /* đậm hơn chút */
+    }
+
+    /* Scroll animation: ẩn ban đầu */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .reveal-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Menu underline slide */
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, #22d3ee, #818cf8);
+      /* cyan-400 đến indigo-400 */
+      transition: width 180ms ease-out;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Button pulse chậm */
+    .btn-pulse {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-pulse::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.45);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes softPulse {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.0);
+        opacity: 0.2;
+      }
+
+      50% {
+        transform: scale(1.02);
+        box-shadow: 0 0 0 12px rgba(34, 211, 238, 0.15);
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.0);
+        opacity: 0;
+      }
+    }
+
+    .btn-pulse::before {
+      animation: softPulse 2.4s ease-out infinite;
+    }
+
+    /* Hiệu ứng gõ phím cho 2 dòng */
+    #typewriter-line1,
+    #typewriter-line2 {
+      overflow: hidden;
+      display: inline-block;
+      white-space: nowrap;
+    }
+  </style>
+
+</head>
+
+<body class="bg-slate-950 text-slate-100">
+
+  <!-- HEADER / NAV -->
+  <header class="sticky top-0 z-30 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
+    <div class="max-w-6xl mx-auto flex items-center justify-between py-3 px-4">
+      <a href="#top" class="flex items-center gap-2">
+        <div
+          class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center text-lg font-bold">
+          H
+        </div>
+        <div class="text-sm">
+          <div class="font-semibold">Hiên Tô Khải</div>
+          <div class="text-[11px] text-slate-400">IT Helpdesk / Support</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex gap-6 text-sm">
+        <a href="#about" class="nav-link hover:text-cyan-400 transition">Giới thiệu</a>
+        <a href="#skills" class="nav-link hover:text-cyan-400 transition">Kỹ năng</a>
+        <a href="#experience" class="nav-link hover:text-cyan-400 transition">Kinh nghiệm</a>
+        <a href="#projects" class="nav-link hover:text-cyan-400 transition">Dự án</a>
+        <a href="#blog" class="nav-link hover:text-cyan-400 transition">Ghi chú</a>
+        <a href="#contact" class="nav-link hover:text-cyan-400 transition">Liên hệ</a>
+      </nav>
+
+
+      <a href="#contact"
+        class="hidden md:inline-flex text-xs font-medium px-4 py-2 rounded-full border border-cyan-400/60 hover:bg-cyan-500 hover:text-slate-950 transition">
+        Liên hệ nhanh
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 pb-16">
+
+    <!-- HERO -->
+    <section class="pt-10 md:pt-16 grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)] gap-10 items-center">
+      <!-- Left -->
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-cyan-300 mb-3">IT HELP DESK / SUPPORT</p>
+        <h1 class="text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight mb-4">
+          <span id="typewriter-line1" class="block align-top" data-text="Xin chào, mình là Hiên">
+          </span>
+          <span id="typewriter-line2" class="block align-top text-cyan-400" data-text="IT Helpdesk &amp; Support">
+          </span>
+
+          <!-- 2 span ẩn để đo chiều cao từng dòng -->
+          <span id="typewriter-line1-measure" class="block invisible absolute pointer-events-none">
+            Xin chào, mình là Hiên
+          </span>
+          <span id="typewriter-line2-measure" class="block invisible absolute pointer-events-none">
+            IT Helpdesk &amp; Support
+          </span>
+        </h1>
+
+
+
+        <p class="text-sm md:text-base text-slate-300 mb-6 max-w-xl">
+          Mình có kinh nghiệm hỗ trợ người dùng, xử lý sự cố mạng, máy chủ, thiết bị in ấn, camera,
+          triển khai & vận hành các hệ thống nội bộ. Yêu thích việc tối ưu, ghi chép tài liệu và xây dựng
+          những giải pháp giúp công việc của mọi người trơn tru hơn.
+        </p>
+
+        <div class="flex flex-wrap gap-3 mb-5">
+          <span class="text-xs px-3 py-1 rounded-full border border-slate-700 bg-slate-900/60">
+            Hỗ trợ người dùng (Helpdesk)
+          </span>
+          <span class="text-xs px-3 py-1 rounded-full border border-slate-700 bg-slate-900/60">
+            Quản trị mạng & server cơ bản
+          </span>
+          <span class="text-xs px-3 py-1 rounded-full border border-slate-700 bg-slate-900/60">
+            Windows / Ubuntu / ESXi
+          </span>
+        </div>
+
+        <div class="flex flex-wrap gap-4">
+          <a href="#contact"
+            class="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-medium bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition btn-pulse">
+            Liên hệ tuyển dụng
+          </a>
+
+          <a href="cv.pdf" target="_blank"
+            class="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-medium border border-slate-700 hover:border-cyan-400 hover:text-cyan-300 transition">
+            Tải CV (PDF)
+          </a>
+        </div>
+
+        <p class="mt-4 text-xs text-slate-400">
+          Đang tìm cơ hội cho các vị trí: <span class="text-slate-200">IT Helpdesk / IT Support / System Admin
+            (junior)</span>
+        </p>
+      </div>
+
+      <!-- Right / Avatar + Info -->
+      <div class="md:justify-self-end">
+        <div class="rounded-3xl border border-slate-800 bg-slate-900/60 p-4 shadow-lg shadow-cyan-500/10 card">
+          <div class="flex items-center gap-4 mb-4">
+            <div
+              class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500 to-indigo-500 flex items-center justify-center text-2xl font-semibold">
+              H
+            </div>
+            <div class="text-sm">
+              <div class="font-semibold text-lg">Hiên Tô Khải</div>
+              <div class="text-xs text-slate-400">IT Helpdesk & Support</div>
+              <div class="text-xs text-slate-400 mt-1">Ho Chi Minh City, Viet Nam</div>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs text-slate-300">
+            <div class="flex justify-between">
+              <span>Kinh nghiệm IT</span>
+              <span class="font-medium text-slate-100">X năm+</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Môi trường làm việc</span>
+              <span class="font-medium text-slate-100">On-site / Hybrid</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Ngôn ngữ</span>
+              <span class="font-medium text-slate-100">Tiếng Việt, English (basic)</span>
+            </div>
+          </div>
+
+          <div class="mt-4 border-t border-slate-800 pt-3 text-[11px] text-slate-400">
+            Mình thường làm việc với: Windows Server, Ubuntu Server, VMware ESXi, Snipe-IT, pfSense,
+            thiết bị mạng, máy in / photo, camera…
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="mt-14 md:mt-20 reveal">
+      <h2 class="text-xl md:text-2xl font-semibold mb-3 flex items-center gap-2">
+        <span class="w-1.5 h-6 bg-cyan-500 rounded-full"></span> Giới thiệu bản thân
+      </h2>
+      <div class="grid md:grid-cols-2 gap-8 text-sm text-slate-300">
+        <div class="space-y-3">
+          <p>
+            Mình bắt đầu với IT từ việc tự mày mò cài Windows, sửa lỗi máy, cấu hình modem, cho đến quản lý
+            hệ thống mạng và server nội bộ. Hiện tại mình tập trung vào mảng IT Helpdesk / Support,
+            hỗ trợ người dùng và vận hành hạ tầng cơ bản.
+          </p>
+          <p>
+            Điểm mạnh của mình là <span class="text-slate-100 font-medium">tính chủ động, chịu khó tìm hiểu</span>,
+            thích ghi chép quy trình để giảm lỗi lặp lại, và cố gắng giải thích vấn đề kỹ thuật bằng ngôn ngữ dễ hiểu
+            cho người dùng không rành IT.
+          </p>
+        </div>
+        <div class="space-y-3">
+          <p>
+            Ngoài công việc hỗ trợ người dùng, mình còn tự học và thực hành thêm về:
+          </p>
+          <ul class="list-disc list-inside space-y-1">
+            <li>Quản lý tài sản IT (Snipe-IT), backup & restore dữ liệu.</li>
+            <li>Ảo hóa với VMware ESXi, di chuyển VM giữa các host (free ESXi).</li>
+            <li>Cấu hình firewall pfSense, PPPoE cho WAN, routing cơ bản.</li>
+            <li>Web: PHP, MySQL, một chút JavaScript, triển khai web trên hosting/server.</li>
+          </ul>
+          <p>
+            Mục tiêu của mình là phát triển lên vị trí <span class="text-slate-100 font-medium">System Admin / DevOps cơ
+              bản</span> trong vài năm tới,
+            vừa vững phần hạ tầng vừa hiểu thêm về lập trình.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="mt-14 md:mt-20 reveal">
+      <h2 class="text-xl md:text-2xl font-semibold mb-4 flex items-center gap-2">
+        <span class="w-1.5 h-6 bg-cyan-500 rounded-full"></span> Kỹ năng
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-6 text-sm">
+        <!-- Support / Helpdesk -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 card">
+          <h3 class="font-semibold mb-2 text-slate-100">IT Helpdesk / Support</h3>
+          <ul class="space-y-1 text-slate-300">
+            <li>Hỗ trợ người dùng: cài đặt phần mềm, mail Outlook, map ổ đĩa mạng.</li>
+            <li>Xử lý sự cố máy tính, máy in, mạng nội bộ cơ bản.</li>
+            <li>Ghi nhận ticket, phân loại & theo dõi xử lý.</li>
+            <li>Hướng dẫn user sử dụng hệ thống nội bộ.</li>
+          </ul>
+        </div>
+
+        <!-- Network / Server -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 card">
+          <h3 class="font-semibold mb-2 text-slate-100">Network / Server</h3>
+          <ul class="space-y-1 text-slate-300">
+            <li>Windows Server cơ bản: user, share folder.</li>
+            <li>Ubuntu Server: SSH, thao tác thư mục, phân quyền.</li>
+            <li>VMware ESXi: tạo VM, di chuyển máy ảo, quản lý datastore.</li>
+            <li>pfSense: cấu hình PPPoE cho WAN, firewall rule cơ bản.</li>
+          </ul>
+        </div>
+
+        <!-- Web / Tool -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 card">
+          <h3 class="font-semibold mb-2 text-slate-100">Web / Công cụ</h3>
+          <ul class="space-y-1 text-slate-300">
+            <li>PHP, MySQL, HTML/CSS, JavaScript cơ bản.</li>
+            <li>Triển khai web PHP lên hosting / XAMPP / server nội bộ.</li>
+            <li>Quản lý tài sản bằng Snipe-IT, backup dữ liệu.</li>
+            <li>Công cụ: UltraViewer, MobaXterm, Remote Desktop, Git…</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="mt-14 md:mt-20 reveal">
+      <h2 class="text-xl md:text-2xl font-semibold mb-4 flex items-center gap-2">
+        <span class="w-1.5 h-6 bg-cyan-500 rounded-full"></span> Kinh nghiệm làm việc
+      </h2>
+
+      <div class="space-y-4 text-sm">
+        <!-- Job 1 -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 card">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+            <div>
+              <h3 class="font-semibold text-slate-100">IT Helpdesk / Support</h3>
+              <p class="text-xs text-slate-400">Công ty ABC</p>
+            </div>
+            <p class="text-xs text-slate-400">202x – Hiện tại</p>
+          </div>
+          <ul class="list-disc list-inside space-y-1 text-slate-300">
+            <li>Hỗ trợ người dùng ~N nhân viên trong công ty: đăng nhập mail, lỗi ứng dụng, máy in,…</li>
+            <li>Quản lý & theo dõi thiết bị: máy tính, máy in, modem, access point, camera,…</li>
+            <li>Phối hợp với nhà mạng / nhà cung cấp dịch vụ khi có sự cố đường truyền.</li>
+            <li>Ghi chép tài liệu hướng dẫn, checklist xử lý sự cố thường gặp.</li>
+          </ul>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 card">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+            <div>
+              <h3 class="font-semibold text-slate-100">IT Technician</h3>
+              <p class="text-xs text-slate-400">Công ty XYZ</p>
+            </div>
+            <p class="text-xs text-slate-400">202x – 202x</p>
+          </div>
+          <ul class="list-disc list-inside space-y-1 text-slate-300">
+            <li>Tạo & cài đặt máy tính dự phòng, kiểm tra linh kiện, thay thế khi cần.</li>
+            <li>Khắc phục sự cố mạng, camera trạm cân, wifi nội bộ.</li>
+            <li>Map ổ đĩa mạng, phân quyền chia sẻ tài liệu theo phòng ban.</li>
+            <li>Hỗ trợ triển khai / vận hành một số hệ thống web nội bộ.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="mt-14 md:mt-20 reveal">
+      <h2 class="text-xl md:text-2xl font-semibold mb-4 flex items-center gap-2">
+        <span class="w-1.5 h-6 bg-cyan-500 rounded-full"></span> Một vài dự án cá nhân
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-6 text-sm">
+        <!-- Project 1 -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 flex flex-col card">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="font-semibold text-slate-100">Website quản lý thiết bị nội bộ</h3>
+            <span class="text-[11px] px-2 py-1 rounded-full bg-slate-800 text-slate-300">Personal</span>
+          </div>
+          <p class="text-slate-300 mb-2">
+            Một website (PHP/MySQL) để quản lý thông tin máy tính, thiết bị mạng, máy in trong công ty.
+          </p>
+          <ul class="list-disc list-inside space-y-1 text-slate-300 mb-3">
+            <li>Chức năng: thêm/sửa/xóa thiết bị, gán thiết bị cho user, thống kê cơ bản.</li>
+            <li>Tự thiết kế database, phân quyền admin / user.</li>
+          </ul>
+          <p class="text-[11px] text-slate-400 mt-auto">Stack: PHP, MySQL, HTML/CSS, Bootstrap</p>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 flex flex-col card">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="font-semibold text-slate-100">Tài liệu nội bộ & blog kỹ thuật</h3>
+            <span class="text-[11px] px-2 py-1 rounded-full bg-slate-800 text-slate-300">Note</span>
+          </div>
+          <p class="text-slate-300 mb-2">
+            Tổng hợp các ghi chú về ESXi, Ubuntu Server, Snipe-IT, pfSense, lỗi thường gặp và cách xử lý.
+          </p>
+          <ul class="list-disc list-inside space-y-1 text-slate-300 mb-3">
+            <li>Xây dựng cấu trúc dễ tra cứu cho đồng nghiệp.</li>
+            <li>Giúp giảm thời gian xử lý các lỗi lặp lại.</li>
+          </ul>
+          <p class="text-[11px] text-slate-400 mt-auto">Format: Markdown / Website tĩnh</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG / NOTES -->
+    <section id="blog" class="mt-14 md:mt-20 reveal">
+      <h2 class="text-xl md:text-2xl font-semibold mb-4 flex items-center gap-2">
+        <span class="w-1.5 h-6 bg-cyan-500 rounded-full"></span> Ghi chú kỹ thuật
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-6 text-sm">
+        <article class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 card">
+          <p class="text-[11px] text-slate-400 mb-1">Ghi chú</p>
+          <h3 class="font-semibold mb-1 text-slate-100 text-sm">
+            Di chuyển VM giữa 2 ESXi free
+          </h3>
+          <p class="text-slate-300 text-xs mb-2">
+            Các bước export/import máy ảo, lưu ý về datastore, network và downtime.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 card">
+          <p class="text-[11px] text-slate-400 mb-1">Ghi chú</p>
+          <h3 class="font-semibold mb-1 text-slate-100 text-sm">
+            Backup dữ liệu Snipe-IT
+          </h3>
+          <p class="text-slate-300 text-xs mb-2">
+            Backup database + file .env, cách restore nhanh khi cần chuyển server.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 card">
+          <p class="text-[11px] text-slate-400 mb-1">Ghi chú</p>
+          <h3 class="font-semibold mb-1 text-slate-100 text-sm">
+            Cấu hình PPPoE trên pfSense
+          </h3>
+          <p class="text-slate-300 text-xs mb-2">
+            Khi nhà mạng cung cấp PPPoE, cách cấu hình WAN, DNS, NAT cơ bản.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="mt-14 md:mt-20 reveal">
+      <h2 class="text-xl md:text-2xl font-semibold mb-4 flex items-center gap-2">
+        <span class="w-1.5 h-6 bg-cyan-500 rounded-full"></span> Liên hệ
+      </h2>
+
+      <div class="grid md:grid-cols-[minmax(0,1.2fr)_minmax(0,1.2fr)] gap-8 text-sm">
+        <div class="space-y-2 text-slate-300">
+          <p>
+            Nếu anh/chị quan tâm hoặc muốn trao đổi thêm về kinh nghiệm, định hướng nghề nghiệp,
+            hoặc cơ hội hợp tác, có thể liên hệ với mình qua:
+          </p>
+          <ul class="space-y-1">
+            <li><span class="text-slate-400">Email:</span> <span class="text-slate-100">ten.email@domain.com</span></li>
+            <li><span class="text-slate-400">Điện thoại/Zalo:</span> <span class="text-slate-100">0123 456 789</span>
+            </li>
+            <li><span class="text-slate-400">LinkedIn:</span> <span
+                class="text-slate-100">linkedin.com/in/ten-cua-ban</span></li>
+            <li><span class="text-slate-400">GitHub (nếu có):</span> <span
+                class="text-slate-100">github.com/ten-github</span></li>
+          </ul>
+          <p class="text-xs text-slate-500 mt-3">
+            Mình rất sẵn sàng học thêm, làm thêm, và thử sức ở môi trường mới để cải thiện kỹ năng & giá trị bản thân.
+          </p>
+        </div>
+
+        <form class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 space-y-3 card">
+          <div>
+            <label class="text-xs text-slate-400 block mb-1" for="name">Họ và tên</label>
+            <input id="name" type="text"
+              class="w-full text-sm rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 outline-none focus:border-cyan-500"
+              placeholder="Anh/chị..." />
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1" for="email">Email</label>
+            <input id="email" type="email"
+              class="w-full text-sm rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 outline-none focus:border-cyan-500"
+              placeholder="email@company.com" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1" for="message">Nội dung</label>
+            <textarea id="message" rows="4"
+              class="w-full text-sm rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 outline-none focus:border-cyan-500"
+              placeholder="Tin nhắn..."></textarea>
+          </div>
+          <button type="button"
+            class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-full text-sm font-medium bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition">
+            Gửi (demo - chưa nối backend)
+          </button>
+          <p class="text-[11px] text-slate-500">
+            Form này hiện chỉ là giao diện demo. Anh/chị có thể liên hệ trực tiếp qua email/điện thoại.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer
+      class="mt-16 border-t border-slate-800 pt-4 pb-8 text-[11px] text-slate-500 flex flex-wrap justify-between gap-2">
+      <p>© 2025 Hiên Tô Khải – IT Helpdesk / Support.</p>
+      <p>Portfolio cá nhân – built with HTML & TailwindCSS.</p>
+    </footer>
+
+  </main>
+  <script>
+    // Scroll reveal với IntersectionObserver
+    document.addEventListener('DOMContentLoaded', function () {
+      var reveals = document.querySelectorAll('.reveal');
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('reveal-visible');
+              obs.unobserve(entry.target); // chỉ animate lần đầu
+            }
+          });
+        }, {
+          threshold: 0.15
+        });
+
+        reveals.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        // Fallback nếu trình duyệt cũ: hiện luôn
+        reveals.forEach(function (el) {
+          el.classList.add('reveal-visible');
+        });
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      // TYPEWRITER 2 DÒNG (KHÔNG CARET)
+      var line1 = document.getElementById('typewriter-line1');
+      var line2 = document.getElementById('typewriter-line2');
+      var m1 = document.getElementById('typewriter-line1-measure');
+      var m2 = document.getElementById('typewriter-line2-measure');
+
+      if (line1 && line2 && m1 && m2) {
+        // giữ chiều cao cố định cho từng dòng
+        line1.style.height = m1.offsetHeight + 'px';
+        line2.style.height = m2.offsetHeight + 'px';
+
+        var text1 = line1.getAttribute('data-text') || "";
+        var text2 = line2.getAttribute('data-text') || "";
+
+        var i = 0, j = 0;
+        var speed = 40; // ms / ký tự
+
+        function typeLine1() {
+          if (i <= text1.length) {
+            line1.textContent = text1.slice(0, i);
+            i++;
+            setTimeout(typeLine1, speed);
+          } else {
+            // xong dòng 1 → gõ dòng 2
+            typeLine2();
+          }
+        }
+
+        function typeLine2() {
+          if (j <= text2.length) {
+            line2.textContent = text2.slice(0, j);
+            j++;
+            setTimeout(typeLine2, speed);
+          }
+          // không làm gì thêm sau khi gõ xong
+        }
+
+        typeLine1();
+      }
+
+      // SCROLL REVEAL (giữ nguyên nếu anh đang dùng)
+      var reveals = document.querySelectorAll('.reveal');
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('reveal-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+
+        reveals.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        reveals.forEach(function (el) {
+          el.classList.add('reveal-visible');
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>
